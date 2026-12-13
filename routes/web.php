@@ -14,4 +14,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', HomeController::class);
+Route::get('/', HomeController::class)->name('home');
+Route::post('/', [HomeController::class, 'flush'])->name('scoreboard.flush');
+Route::post('/spaceship', [HomeController::class, 'move'])->name('spaceship.move');
+Route::view('/gallery', 'simple', ['title' => 'Gallery'])->name('gallery');
+Route::view('/contact', 'simple', ['title' => 'Contact'])->name('contact');
