@@ -1,10 +1,37 @@
-$font-family-sans: "Figtree", sans-serif;
+$font-family-sans: "Ubuntu", sans-serif;
+$font-family-mono: "Ubuntu Mono", ui-monospace, monospace;
 
 $color-white: #fff;
 $color-red-500: #ef4444;
+$color-gray-100: #f3f4f6;
 $color-gray-200: #e5e7eb;
 $color-gray-400: #9ca3af;
 $color-gray-600: #4b5563;
 $color-gray-900: #111827;
 
 $shadow-scoreboard: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+$toggle-bg: $color-white;
+$toggle-bg-dark: $color-gray-900;
+$toggle-bar-bg: $color-gray-900;
+$toggle-bar-bg-dark: $color-white;
+$toggle-shadow-color: rgb(0 0 0 / 0.12);
+$toggle-shadow-color-dark: rgb(0 0 0 / 0.4);
+$scrim-bg: rgb(17 24 39 / 0.4);
+$tray-bg: $color-white;
+$tray-bg-dark: $color-gray-900;
+$tray-shadow-color: rgb(0 0 0 / 0.12);
+$nav-link: $color-gray-600;
+$nav-link-dark: $color-gray-400;
+$nav-link-current: $color-red-500;
+$nav-link-current-dark: $color-white;
+
+
+html {
+    line-height: 1.2;
+}
+
+small {
+    font-size: 0.7em;
+}
+

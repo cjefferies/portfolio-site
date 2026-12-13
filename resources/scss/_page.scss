@@ -1,0 +1,262 @@
+@use "sass:list";
+@use "variables" as *;
+
+$dots-darker: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.22676 0C1.91374 0 2.45351 0.539773 2.45351 1.22676C2.45351 1.91374 1.91374 2.45351 1.22676 2.45351C0.539773 2.45351 0 1.91374 0 1.22676C0 0.539773 0.539773 0 1.22676 0Z' fill='rgba(0,0,0,0.07)'/%3E%3C/svg%3E");
+$dots-lighter: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.22676 0C1.91374 0 2.45351 0.539773 2.45351 1.22676C2.45351 1.91374 1.91374 2.45351 1.22676 2.45351C0.539773 2.45351 0 1.91374 0 1.22676C0 0.539773 0.539773 0 1.22676 0Z' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E");
+
+.page {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: $font-family-sans;
+}
+
+.stage {
+    position: relative;
+    min-height: 100vh;
+    background-color: $color-gray-100;
+    background-image: $dots-darker;
+    background-position: center;
+
+    @media (min-width: 640px) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        background-color: $color-gray-900;
+        background-image: $dots-lighter;
+    }
+
+    &::selection,
+    *::selection {
+        background-color: $color-red-500;
+        color: $color-white;
+    }
+}
+
+.frame {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1.5rem;
+
+    @media (min-width: 1024px) {
+        padding: 2rem;
+    }
+}
+
+.skills {
+    padding-top: 3rem;
+    background-color: $color-gray-100;
+    background-image: $dots-darker;
+    background-position: center;
+
+    @media (prefers-color-scheme: dark) {
+        background-color: $color-gray-900;
+        background-image: $dots-lighter;
+    }
+
+    h2 {
+        margin: 0 0 1.5rem;
+        text-align: center;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: $color-gray-900;
+
+        @media (prefers-color-scheme: dark) {
+            color: $color-white;
+        }
+    }
+
+    .mark svg {
+        @media (prefers-color-scheme: dark) {
+            background-color: $color-gray-100;
+        }
+    }
+}
+
+.marks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    width: 80%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+
+    @media (min-width: 1024px) {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+.mark {
+    position: relative;
+    display: flex;
+    justify-content: center;
+
+    svg {
+        height: 4rem;
+        width: auto;
+        background-color: $color-gray-100;
+
+        @media (prefers-color-scheme: dark) {
+            background-color: $color-gray-900;
+        }
+    }
+
+    &:hover,
+    &:focus-within {
+        z-index: 20;
+    }
+}
+
+$health-ranks: novice, apprentice, journeyman, expert, master;
+
+.health {
+    position: absolute;
+    z-index: 20;
+    bottom: calc(100% + 0.75rem);
+    left: 50%;
+    width: max-content;
+    min-width: 275px;
+    max-width: 350px;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: $color-white;
+    box-shadow: $shadow-scoreboard;
+    font-family: $font-family-mono;
+    opacity: 0;
+    pointer-events: none;
+    translate: -50% 0.25rem;
+    transition: opacity 160ms ease, translate 160ms ease;
+
+    .cute-commentary {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    small {
+        line-height: 1.1;
+        padding-bottom: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        background: $color-gray-900;
+        box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+        outline: 1px solid rgb(255 255 255 / 0.08);
+    }
+}
+
+.mark:hover .health,
+.mark:focus-within .health {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+.health__bar {
+    position: relative;
+    height: 0.625rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: $color-gray-200;
+
+    @media (prefers-color-scheme: dark) {
+        background: rgb(255 255 255 / 0.12);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent calc(20% - 1px),
+            rgb(0 0 0 / 0.18) calc(20% - 1px),
+            rgb(0 0 0 / 0.18) 20%
+        );
+    }
+}
+
+.health__fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: $color-red-500;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.health__ranks {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        text-align: center;
+        font-size: 0.625rem;
+        line-height: 1;
+        color: $color-gray-600;
+
+        @media (prefers-color-scheme: dark) {
+            color: $color-gray-400;
+        }
+    }
+}
+
+@each $rank in $health-ranks {
+    $index: list.index($health-ranks, $rank);
+
+    .mark[data-rank="#{$rank}"] {
+        &:hover .health__fill,
+        &:focus-within .health__fill {
+            transform: scaleX(calc($index * 0.2));
+        }
+
+        .health__ranks li:nth-child(#{$index}) {
+            color: $color-red-500;
+            font-weight: 700;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .health,
+    .health__fill {
+        transition: none;
+    }
+}
+
+.page-title {
+    font-family: $font-family-sans;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $color-gray-900;
+
+    @media (prefers-color-scheme: dark) {
+        color: $color-white;
+    }
+}
+
+.game-area {
+    width: 100%;
+    height: 200vh;
+    background-color: $color-gray-900;
+    position: relative;
+
+    .star {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        background-color: white;
+        border-radius: 999px;
+    }
+}
