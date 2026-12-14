@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
-class HomeController extends Controller
+class SpaceshipAttackController extends Controller
 {
     public function __invoke(Request $request): View
     {

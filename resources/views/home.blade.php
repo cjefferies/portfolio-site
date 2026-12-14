@@ -80,13 +80,13 @@
                 return `#${pick(tint.r)}${pick(tint.g)}${pick(tint.b)}`;
             };
 
-            for (let i = 0; i < 100; i++) {
+            for (let i = 0; i < 500; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 star.style.left = Math.random() * 100 + '%';
                 star.style.top = Math.random() * 100 + '%';
 
-                var size = Math.random() * 4 + 'px';
+                var size = Math.floor(Math.random() * 5) + 'px';
                 star.style.width = size;
                 star.style.height = size;
 
